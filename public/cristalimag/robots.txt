@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cristalimag.adis.lat/sitemap.xml
+Sitemap: https://cristalimag.publicadis.com/sitemap.xml
