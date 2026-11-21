@@ -6,38 +6,30 @@
 - Redirects 301 desde hosts legacy `*.adis.lat` hacia el subdominio `*.publicadis.com` equivalente.
 - `/p/dr-victor-manchego` → **https://doctormanchego.publicadis.com/**
 
-## Vercel (manual — bloqueo API 402 al añadir dominios)
+**Git:** commit `7c6d478` en `JairoProDev/PublicAdis-nextjs` (main).
 
-En el proyecto **publicadis.com** → **Settings → Domains**, añadir:
+## Sitio Dr. Manchego — en vivo (nov 2026)
 
-- `doctormanchego.publicadis.com`
-- `villachaco.publicadis.com`
-- `agrilsur.publicadis.com`
-- `cristalimag.publicadis.com`
-- `lacasadetay.publicadis.com`
-- `quival.publicadis.com`
+| URL | Estado |
+|-----|--------|
+| https://doctormanchego.vercel.app | **200 OK** — proyecto Vercel **Buscadis / doctormanchego** |
+| https://doctormanchego.publicadis.com | DNS apunta a Vercel pero el subdominio **no está asignado** al proyecto correcto (SSL / 402 en team personal) |
+| https://drmanchego.adis.lat | **402 DEPLOYMENT_DISABLED** (team `jairoprodev's projects` bloqueado) |
 
-Wildcard `*.publicadis.com` en el apex si el registrador lo permite (mismo comportamiento que con `*.adis.lat`).
+`DRMANCHEGO_APP_URL` en proyecto **publicadis.com** (personal) ya apunta a `https://doctormanchego.vercel.app`, pero hace falta **redeploy** del puente cuando el team deje de estar en fair-use block.
 
-Variables ya usadas en Production:
+## Desbloquear `doctormanchego.publicadis.com` (2 min en dashboard)
 
-- `DRMANCHEGO_APP_URL=https://drmanchego.vercel.app`
+1. **Vercel** → team **Buscadis** → proyecto **doctormanchego** → **Settings → Domains** → añadir `doctormanchego.publicadis.com` y completar la verificación DNS (zona `publicadis.com` está en Vercel DNS del team personal).
+2. **O** desbloquear team **jairoprodev's projects** (fair use / billing), añadir el subdominio al proyecto **publicadis.com** y dejar que GitHub despliegue `main` (ya incluye el nuevo `next.config.js`).
 
-Tras push/deploy de este `next.config.js`, probar:
+## App Dr. Manchego (Buscadis)
 
-```bash
-curl -I https://doctormanchego.publicadis.com/
-curl -I https://drmanchego.adis.lat/   # debe 301 a doctormanchego…
-```
-
-## App Dr. Manchego
-
-Proyecto **drmanchego** en Vercel:
-
-- `NEXT_PUBLIC_SITE_URL=https://doctormanchego.publicadis.com`
-- Redeploy production tras cambiar env.
+- Build: `next build --webpack` (Turbopack rompe `next/font` en CI).
+- `NEXT_PUBLIC_SITE_URL=https://doctormanchego.publicadis.com` en Production.
+- Deploy sin carpeta `.git` padre (evita bloqueo “commit author” en hobby team).
 
 ## Buscadis
 
 - Migración SQL: `buscadis.com/supabase/migrations/073_dr_manchego_site_publicadis_subdomain.sql`
-- Re-seed opcional: `seed-dr-victor-manchego.ts` (enlaces sociales ya apuntan al subdominio nuevo).
+- Re-seed opcional: `seed-dr-victor-manchego.ts`

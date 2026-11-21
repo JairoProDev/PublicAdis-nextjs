@@ -2,7 +2,7 @@
 const publicadisOrigin = (process.env.NEXT_PUBLIC_PUBLICADIS_URL || 'https://publicadis.com').replace(/\/$/, '');
 
 const agrilsurOrigin = (process.env.AGRILSUR_APP_URL || 'https://agrilsur.vercel.app').replace(/\/$/, '');
-const drmanchegoOrigin = (process.env.DRMANCHEGO_APP_URL || 'https://drmanchego.vercel.app').replace(/\/$/, '');
+const drmanchegoOrigin = (process.env.DRMANCHEGO_APP_URL || 'https://doctormanchego.publicadis.com').replace(/\/$/, '');
 const villachacoOrigin = (process.env.VILLACHACO_APP_URL || '').replace(/\/$/, '');
 
 /** @param {string} host */
