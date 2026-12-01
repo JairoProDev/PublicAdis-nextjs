@@ -3,6 +3,13 @@ import { defaultProductForTenant, PRODUCT_PREFIXES, resolveProductOrigin } from 
 
 const RESERVED_SUBDOMAINS = new Set(['www', 'publicadis']);
 
+/** Static marketing sites under /public/{slug} (served on {slug}.publicadis.com). */
+const STATIC_TENANT_ROOTS = {
+  villachaco: '/villachaco',
+  cristalimag: '/cristalimag',
+  lacasadetay: '/lacasadetay',
+};
+
 /**
  * @param {string} host
  * @returns {string | null}
@@ -16,11 +23,44 @@ function tenantSlugFromHost(host) {
   return slug;
 }
 
+/**
+ * Rewrite {slug}.publicadis.com → /public/{slug} without doubling the prefix
+ * when <base href="/{slug}/"> already requests /{slug}/images/...
+ * @param {import('next/server').NextRequest} request
+ * @param {string} root
+ */
+function rewriteStaticTenant(request, root) {
+  const url = request.nextUrl.clone();
+  const { pathname } = url;
+
+  if (pathname === '/' || pathname === '') {
+    url.pathname = `${root}/index.html`;
+    return NextResponse.rewrite(url);
+  }
+
+  if (pathname === root || pathname === `${root}/`) {
+    url.pathname = `${root}/index.html`;
+    return NextResponse.rewrite(url);
+  }
+
+  if (pathname.startsWith(`${root}/`)) {
+    return NextResponse.next();
+  }
+
+  url.pathname = `${root}${pathname}`;
+  return NextResponse.rewrite(url);
+}
+
 export function middleware(request) {
   const host = request.headers.get('host') ?? '';
   const slug = tenantSlugFromHost(host);
   if (!slug) {
     return NextResponse.next();
+  }
+
+  const staticRoot = STATIC_TENANT_ROOTS[slug];
+  if (staticRoot) {
+    return rewriteStaticTenant(request, staticRoot);
   }
 
   const { pathname, search } = request.nextUrl;
