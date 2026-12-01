@@ -69,12 +69,14 @@ const nextConfig = {
       // Agrilsur (Next.js)
       ...proxyHostRewrites('agrilsur.publicadis.com', agrilsurOrigin),
 
-      // Villa Chaco: app Next si hay VILLACHACO_APP_URL, si no estático en /villachaco
+      // Villa Chaco: app Next si hay VILLACHACO_APP_URL, si no estático (mismo patrón que cristalimag — sin /:path* que duplica /villachaco)
       ...(villachacoOrigin
         ? proxyHostRewrites('villachaco.publicadis.com', villachacoOrigin)
         : [
             { source: '/', has: host('villachaco.publicadis.com'), destination: '/villachaco/index.html' },
-            { source: '/:path*', has: host('villachaco.publicadis.com'), destination: '/villachaco/:path*' },
+            { source: '/images/:path*', has: host('villachaco.publicadis.com'), destination: '/villachaco/images/:path*' },
+            { source: '/robots.txt', has: host('villachaco.publicadis.com'), destination: '/villachaco/robots.txt' },
+            { source: '/sitemap.xml', has: host('villachaco.publicadis.com'), destination: '/villachaco/sitemap.xml' },
           ]),
 
       // Cristalimag (estático)
@@ -90,11 +92,15 @@ const nextConfig = {
       { source: '/', has: host('quival.publicadis.com'), destination: '/quival' },
       { source: '/:path*', has: host('quival.publicadis.com'), destination: '/quival' },
 
-      // --- Legacy *.adis.lat (misma lógica; redirigir a *.publicadis.com en redirects) ---
-      { source: '/', has: host('villachaco.adis.lat'), destination: villachacoOrigin ? `${villachacoOrigin}/` : '/villachaco/index.html' },
+      // --- Legacy *.adis.lat (misma lógica; redirects 301 mandan a *.publicadis.com) ---
       ...(villachacoOrigin
-        ? [{ source: '/:path*', has: host('villachaco.adis.lat'), destination: `${villachacoOrigin}/:path*` }]
-        : []),
+        ? proxyHostRewrites('villachaco.adis.lat', villachacoOrigin)
+        : [
+            { source: '/', has: host('villachaco.adis.lat'), destination: '/villachaco/index.html' },
+            { source: '/images/:path*', has: host('villachaco.adis.lat'), destination: '/villachaco/images/:path*' },
+            { source: '/robots.txt', has: host('villachaco.adis.lat'), destination: '/villachaco/robots.txt' },
+            { source: '/sitemap.xml', has: host('villachaco.adis.lat'), destination: '/villachaco/sitemap.xml' },
+          ]),
       { source: '/', has: host('cristalimag.adis.lat'), destination: '/cristalimag/index.html' },
       { source: '/images/:path*', has: host('cristalimag.adis.lat'), destination: '/cristalimag/images/:path*' },
       { source: '/robots.txt', has: host('cristalimag.adis.lat'), destination: '/cristalimag/robots.txt' },
