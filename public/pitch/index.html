@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ADIS · Emprende MYPE Cusco 2026 · Pitch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0b1220;
+      --ink-2: #141c2e;
+      --paper: #f6f1e8;
+      --paper-2: #efe7d8;
+      --copper: #c45c26;
+      --copper-soft: #e8a06a;
+      --teal: #1f6f6a;
+      --teal-bright: #2a9d8f;
+      --muted: #5c6578;
+      --line: rgba(11, 18, 32, 0.12);
+      --glow: rgba(196, 92, 38, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: #05080f;
+      color: var(--ink);
+      font-family: "Manrope", system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      padding: clamp(1.5rem, 4vw, 3.5rem);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .slide.active {
+      display: grid;
+      opacity: 1;
+      transform: none;
+    }
+
+    .slide.cover {
+      background:
+        radial-gradient(ellipse 80% 60% at 15% 20%, rgba(196, 92, 38, 0.28), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 85% 80%, rgba(31, 111, 106, 0.35), transparent 50%),
+        linear-gradient(160deg, #070b14 0%, #121a2c 45%, #0a1620 100%);
+      color: var(--paper);
+      align-content: end;
+      grid-template-rows: 1fr auto auto;
+      gap: 1.25rem;
+    }
+
+    .slide.light {
+      background:
+        linear-gradient(180deg, #faf7f1 0%, var(--paper) 40%, var(--paper-2) 100%);
+      align-content: start;
+      gap: clamp(0.65rem, 1.6vh, 1.15rem);
+      padding-bottom: 3.2rem;
+      overflow: hidden;
+    }
+
+    .slide.impact {
+      background:
+        radial-gradient(ellipse 90% 70% at 70% 10%, rgba(42, 157, 143, 0.12), transparent 50%),
+        linear-gradient(180deg, #faf7f1 0%, #f0ebe0 100%);
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--copper);
+    }
+
+    .cover .eyebrow { color: var(--copper-soft); }
+
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      line-height: 1.05;
+      max-width: 14ch;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(1.7rem, 3.8vw, 2.6rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .sub {
+      font-size: clamp(0.9rem, 1.35vw, 1.05rem);
+      color: var(--muted);
+      max-width: 52ch;
+      line-height: 1.4;
+      margin-top: 0.25rem;
+    }
+
+    .cover .meta {
+      display: grid;
+      gap: 0.35rem;
+      font-size: 1rem;
+      color: rgba(246, 241, 232, 0.82);
+      margin-top: 0.5rem;
+    }
+
+    .cover .meta strong {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .cover-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      border-top: 1px solid rgba(246, 241, 232, 0.18);
+      padding-top: 1rem;
+      margin-top: 1.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(246, 241, 232, 0.55);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      font-size: 0.85rem;
+    }
+
+    .brand-mark::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: linear-gradient(135deg, var(--copper), var(--teal-bright));
+      box-shadow: 0 0 18px var(--glow);
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .program {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(0.85rem, 2vw, 1.5rem);
+      min-height: 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(0.75rem, 1.8vw, 1.25rem);
+    }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      h1 { max-width: none; }
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: clamp(0.85rem, 1.6vw, 1.15rem);
+      backdrop-filter: blur(8px);
+      min-height: 0;
+    }
+
+    .panel h3 {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.65rem;
+    }
+
+    .panel p, .panel li {
+      font-size: clamp(0.84rem, 1.2vw, 0.98rem);
+      line-height: 1.4;
+      color: var(--ink-2);
+    }
+
+    .panel ul {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .panel li {
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .panel li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--copper);
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin-top: 0.25rem;
+    }
+
+    @media (max-width: 900px) {
+      .stat-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 14px;
+      padding: 0.7rem 0.85rem;
+    }
+
+    .stat .n {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+      line-height: 1;
+      color: var(--copper-soft);
+    }
+
+    .stat .l {
+      margin-top: 0.25rem;
+      font-size: 0.72rem;
+      opacity: 0.75;
+      line-height: 1.25;
+    }
+
+    .funnel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+      margin: 0.85rem 0 0.25rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .funnel span {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .funnel .arrow { border: 0; background: transparent; color: var(--copper); padding: 0; }
+
+    .diff {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .diff .now, .diff .next {
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+    }
+
+    .diff .now {
+      background: rgba(11, 18, 32, 0.06);
+      border-left: 3px solid var(--muted);
+    }
+
+    .diff .next {
+      background: rgba(31, 111, 106, 0.1);
+      border-left: 3px solid var(--teal);
+    }
+
+    .diff strong { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.25rem; }
+
+    .timeline {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .t-item {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      gap: 0.75rem;
+      align-items: start;
+    }
+
+    .t-item .when {
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: var(--copper);
+      padding-top: 0.15rem;
+    }
+
+    .budget {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .budget th {
+      text-align: left;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .budget td {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .budget td:last-child {
+      text-align: right;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .budget tr.total td {
+      border-bottom: 0;
+      padding-top: 0.85rem;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .ask {
+      margin-top: 0.5rem;
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      background: linear-gradient(120deg, rgba(196, 92, 38, 0.12), rgba(31, 111, 106, 0.12));
+      border: 1px solid rgba(196, 92, 38, 0.25);
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .ask strong { color: var(--copper); }
+
+    .slide-footer {
+      position: absolute;
+      left: clamp(1.5rem, 4vw, 3.5rem);
+      right: clamp(1.5rem, 4vw, 3.5rem);
+      bottom: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .cover .slide-footer { display: none; }
+
+    .nav {
+      position: fixed;
+      right: 1.1rem;
+      bottom: 1.1rem;
+      z-index: 30;
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .nav button {
+      appearance: none;
+      border: 1px solid rgba(246, 241, 232, 0.25);
+      background: rgba(11, 18, 32, 0.85);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav button:hover { background: var(--copper); border-color: transparent; }
+
+    .dots {
+      position: fixed;
+      left: 50%;
+      bottom: 1.25rem;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .dots button {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(246, 241, 232, 0.35);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .dots button[aria-current="true"] {
+      background: var(--copper);
+      width: 22px;
+      border-radius: 999px;
+    }
+
+    .help {
+      position: fixed;
+      left: 1.1rem;
+      bottom: 1.15rem;
+      z-index: 30;
+      font-size: 0.7rem;
+      color: rgba(246, 241, 232, 0.45);
+      letter-spacing: 0.04em;
+    }
+
+    .notes {
+      display: none;
+      position: fixed;
+      left: 1rem;
+      right: 1rem;
+      bottom: 4.2rem;
+      z-index: 40;
+      max-width: 920px;
+      margin: 0 auto;
+      background: rgba(11, 18, 32, 0.94);
+      color: var(--paper);
+      border: 1px solid rgba(246, 241, 232, 0.15);
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .notes.visible { display: block; }
+
+    .notes .label {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--copper-soft);
+      margin-bottom: 0.4rem;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--copper), var(--teal-bright));
+      z-index: 50;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    @media print {
+      .nav, .dots, .help, .notes { display: none !important; }
+      .slide {
+        position: relative;
+        display: grid !important;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-after: always;
+        height: 100vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <div class="deck" id="deck">
+    <!-- 01 COVER -->
+    <section class="slide cover active" data-notes="Buenas noches. Soy Jairo Salas, de ADIS Technological Platforms. Ayudamos a MYPEs a vender más con marketing y software: Buscadis, Publicadis y Growth Partner. Vinimos a Emprende MYPE a ordenar nuestro propio negocio. Hoy mostramos cómo el programa nos cambió… y por qué el premio en ADIS multiplica impacto en muchas MYPEs de Cusco.">
+      <div>
+        <div class="brand-mark">ADIS</div>
+      </div>
+      <div>
+        <p class="eyebrow">Emprende MYPE · Cusco 2026</p>
+        <h1>Automatización de la transformación digital para MYPEs</h1>
+        <div class="meta">
+          <div><strong>ADIS TECHNOLOGICAL PLATFORMS S.A.C.</strong></div>
+          <div>Jairo Saul Salas Quiñones · Marketing y software</div>
+        </div>
+      </div>
+      <div class="cover-footer">
+        <span>Universidad Continental · Caja Arequipa</span>
+        <span>Pitch 3–4 min · Propuesta de innovación</span>
+      </div>
+    </section>
+
+    <!-- 02 PROBLEM -->
+    <section class="slide light" data-notes="En la radiografía de ventas descubrimos que sí teníamos clientes, pero no sistema. Mezclábamos líneas, no medíamos ticket ni conversión, y se nos escapaban consultas. Embudo: de 1.000 que nos ven, 60 consultan, 20 compran, 3 repiten. Eso nos afecta en caja… y a las MYPEs que atendemos viven el mismo caos. Si no ordenamos primero nuestra venta, no podemos ordenar la de ellos.">
+      <div class="header-row">
+        <div>
+          <p class="program">Emprende MYPE / Cusco 2026</p>
+          <h2>Problema identificado</h2>
+          <p class="sub">Vendíamos sin radiografía. El taller nos mostró dónde se nos iban las ventas.</p>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat"><div class="n">1.000</div><div class="l">Nos ven</div></div>
+        <div class="stat"><div class="n">60</div><div class="l">Consultan</div></div>
+        <div class="stat"><div class="n">20</div><div class="l">Compran</div></div>
+        <div class="stat"><div class="n">3</div><div class="l">Repiten</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>¿Qué sucede?</h3>
+          <ul>
+            <li>Líneas mezcladas: Buscadis, Publicadis y Agency sin foco</li>
+            <li>Sin medir ticket, conversión WhatsApp ni seguimiento</li>
+            <li>Fuga fuerte: consulta → cierre y recompra</li>
+          </ul>
+          <div class="funnel">
+            <span>~S/130–200 ticket</span>
+            <span class="arrow">→</span>
+            <span>~33% conversión WA</span>
+            <span class="arrow">→</span>
+            <span>~40 consultas sin cierre / sem.</span>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>¿A quién afecta?</h3>
+          <ul>
+            <li><strong>ADIS:</strong> caja irregular y tiempo en clientes de bajo margen</li>
+            <li><strong>MYPEs clientes:</strong> hoteles, gastronomía, consultorios, productores — mismo desorden en WhatsApp, sin catálogo ni ruta</li>
+            <li>Misma fuga que diagnosticamos en el taller… repetida en Cusco</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Universidad Continental · Caja Arequipa</span><span>02 / 05</span></div>
+    </section>
+
+    <!-- 03 SOLUTION -->
+    <section class="slide light" data-notes="La mejora se llama ADIS Comercial 90: correr en nuestra empresa lo que el programa enseña — registrar ventas, segmentar, oferta por cliente, WhatsApp Business en menos de 15 minutos, campaña medible. No es inventar otra app: es pasar de reaccionar a vender con sistema. Ese método luego lo instalamos en las MYPEs que atendemos. Si ADIS mejora, muchas MYPEs mejoran con nosotros.">
+      <div class="header-row">
+        <div>
+          <p class="program">Emprende MYPE / Cusco 2026</p>
+          <h2>Propuesta de mejora</h2>
+          <p class="sub">El playbook del programa, primero en ADIS — luego en cada MYPE que acompañamos.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Mi solución · ADIS Comercial 90</h3>
+          <ul>
+            <li><strong>1.</strong> Registro de ventas + base segmentada</li>
+            <li><strong>2.</strong> Oferta clara por segmento (avisos / presencia / growth)</li>
+            <li><strong>3.</strong> WhatsApp Business + ruta ≤ 15 min</li>
+            <li><strong>4.</strong> Campaña digital medible a dueños MYPE en Cusco</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>¿Qué la hace diferente?</h3>
+          <div class="diff">
+            <div class="now">
+              <strong>Hoy</strong>
+              Venta reactiva, caso por caso, sin tablero semanal.
+            </div>
+            <div class="next">
+              <strong>Mañana</strong>
+              Sistema con métricas, segmentos prioritarios y oferta probada. No “más ads sueltos”: método transferible → impacto en cadena.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Universidad Continental · Caja Arequipa</span><span>03 / 05</span></div>
+    </section>
+
+    <!-- 04 VIABILITY -->
+    <section class="slide light" data-notes="En 90 días es ejecutable. Mes 1: orden y tablero. Mes 2: campaña y evidencia. Mes 3: empaquetar el método y 5 MYPEs nuevas en pipeline. El premio: mil en Meta, quinientos en herramientas, quinientos en casos. Cada sol atado a consultas, cierres y clientes medibles.">
+      <div class="header-row">
+        <div>
+          <p class="program">Emprende MYPE / Cusco 2026</p>
+          <h2>Viabilidad e implementación</h2>
+          <p class="sub">90 días concretos. Premio S/ 2,000 con retorno medible.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Plan de acción</h3>
+          <div class="timeline">
+            <div class="t-item">
+              <div class="when">Días 1–30</div>
+              <div>Base 30+ clientes · tablero semanal · ruta WA fija · oferta por segmento</div>
+            </div>
+            <div class="t-item">
+              <div class="when">Días 31–60</div>
+              <div>Campaña Meta a MYPEs Cusco · evidencia comercial · consultas + 5 reseñas</div>
+            </div>
+            <div class="t-item">
+              <div class="when">Días 61–90</div>
+              <div>Paquete “Emprende en digital” · 5 MYPEs nuevas en pipeline con seguimiento</div>
+            </div>
+          </div>
+          <p style="margin-top:0.85rem;font-size:0.88rem;color:var(--muted)">Recursos: equipo de 3 · productos en producción · ads · CRM/WhatsApp</p>
+        </div>
+        <div class="panel">
+          <h3>Uso del premio</h3>
+          <table class="budget">
+            <thead>
+              <tr><th>Concepto</th><th>Monto</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Pauta Meta — captación MYPE Cusco (60 días)</td><td>S/ 1,000</td></tr>
+              <tr><td>Herramientas — WA / CRM / hosting (3 meses)</td><td>S/ 500</td></tr>
+              <tr><td>Evidencia — fotos, 3 casos, piezas de campaña</td><td>S/ 500</td></tr>
+              <tr class="total"><td>Total</td><td>S/ 2,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Universidad Continental · Caja Arequipa</span><span>04 / 05</span></div>
+    </section>
+
+    <!-- 05 IMPACT -->
+    <section class="slide light impact" data-notes="Resultados: +20 a 30% ventas en 60–90 días, conversión WA a 45% o más, base de 30 clientes. Cada lunes, tablero. El premio enciende la máquina; el MRR la mantiene. Pedimos el primer lugar porque el premio no se agota en ADIS: multiplica Emprende MYPE en muchas más MYPEs de Cusco. Gracias.">
+      <div class="header-row">
+        <div>
+          <p class="program">Emprende MYPE / Cusco 2026</p>
+          <h2>Impacto y sostenibilidad</h2>
+          <p class="sub">Mejoramos ADIS. Multiplicamos el método en las MYPEs que servimos.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel">
+          <h3>Resultados esperados</h3>
+          <ul>
+            <li><strong>ADIS:</strong> +20–30% ventas en 60–90 días</li>
+            <li>Conversión WA: ~33% → ≥45%</li>
+            <li>Base activa ≥30 con consentimiento</li>
+            <li><strong>MYPEs:</strong> menos fugas — precio claro, seguimiento, reseñas</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>¿Cómo los mediré?</h3>
+          <ul>
+            <li>Tablero cada lunes (20 min)</li>
+            <li>Ventas, ticket, consultas, % conversión</li>
+            <li>Tiempo de respuesta y clientes nuevos</li>
+            <li>Comparado vs línea base del taller</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>¿Cómo continuará?</h3>
+          <ul>
+            <li>Ritual semanal del programa</li>
+            <li>Premio enciende pauta y herramientas</li>
+            <li>MRR de planes autofinancia</li>
+            <li>Método transferible a más MYPEs</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ask">
+        <strong>Por qué el 1.er lugar:</strong> el premio no se queda en un solo negocio. Compra la capacidad de ordenar y hacer crecer a muchas MYPEs de Cusco con lo que Emprende MYPE nos enseñó.
+      </div>
+      <div class="slide-footer"><span>Universidad Continental · Caja Arequipa</span><span>05 / 05</span></div>
+    </section>
+  </div>
+
+  <div class="notes" id="notes" aria-live="polite">
+    <div class="label">Guion · tecla N para ocultar</div>
+    <div id="notesText"></div>
+  </div>
+
+  <div class="help">← → o clic · N guion · F pantalla completa</div>
+  <div class="dots" id="dots" aria-label="Progreso"></div>
+  <div class="nav">
+    <button type="button" id="prev" aria-label="Anterior">‹</button>
+    <button type="button" id="next" aria-label="Siguiente">›</button>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const dots = document.getElementById("dots");
+    const notesEl = document.getElementById("notes");
+    const notesText = document.getElementById("notesText");
+    const progress = document.getElementById("progress");
+    let i = 0;
+    let notesOn = false;
+
+    slides.forEach((_, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Ir a diapositiva " + (idx + 1));
+      b.addEventListener("click", () => go(idx));
+      dots.appendChild(b);
+    });
+
+    function go(n) {
+      i = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, idx) => s.classList.toggle("active", idx === i));
+      [...dots.children].forEach((d, idx) => d.setAttribute("aria-current", idx === i ? "true" : "false"));
+      progress.style.width = ((i + 1) / slides.length * 100) + "%";
+      notesText.textContent = slides[i].dataset.notes || "";
+      if (notesOn) notesEl.classList.add("visible");
+    }
+
+    document.getElementById("prev").addEventListener("click", () => go(i - 1));
+    document.getElementById("next").addEventListener("click", () => go(i + 1));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); go(i + 1); }
+      if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(i - 1); }
+      if (e.key === "Home") go(0);
+      if (e.key === "End") go(slides.length - 1);
+      if (e.key === "n" || e.key === "N") {
+        notesOn = !notesOn;
+        notesEl.classList.toggle("visible", notesOn);
+        notesText.textContent = slides[i].dataset.notes || "";
+      }
+      if (e.key === "f" || e.key === "F") {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      }
+    });
+
+    document.querySelector(".deck").addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      const mid = window.innerWidth / 2;
+      if (e.clientX > mid) go(i + 1);
+      else go(i - 1);
+    });
+
+    go(0);
+  </script>
+</body>
+</html>
