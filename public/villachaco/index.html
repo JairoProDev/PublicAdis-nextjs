@@ -29,20 +29,45 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Villa Chaco Productos",
-  "description": "Chocolate bean to bar, cacao chuncho, miel gourmet y café de especialidad desde Quillabamba, La Convención, Cusco.",
-  "url": "https://villachaco.adis.lat/",
-  "telephone": "+51910174533",
-  "image": "https://villachaco.adis.lat/images/featured-chocolate-coleccion.jpg",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Quillabamba",
-    "addressRegion": "Cusco",
-    "addressCountry": "PE"
-  },
-  "areaServed": ["Quillabamba", "Cusco", "Lima", "Perú"],
-  "sameAs": []
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://villachaco.adis.lat/#business",
+      "name": "Villa Chaco Productos",
+      "description": "Chocolate bean to bar, cacao chuncho, miel gourmet y café de especialidad desde Quillabamba, La Convención, Cusco.",
+      "url": "https://villachaco.adis.lat/",
+      "telephone": "+51910174533",
+      "image": "https://villachaco.adis.lat/images/featured-chocolate-coleccion.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Quillabamba",
+        "addressRegion": "Cusco",
+        "addressCountry": "PE"
+      },
+      "areaServed": ["Quillabamba", "Cusco", "Lima", "Perú"],
+      "sameAs": []
+    },
+    {
+      "@type": "Product",
+      "@id": "https://villachaco.adis.lat/#producto-cafe-grano-caja-250",
+      "name": "Café Gourmet en Grano 100% Puro 250 g — Caja",
+      "sku": "VC-CAFE-GRANO-CAJA-250",
+      "category": "Café",
+      "description": "Café gourmet Villa Chaco en grano, 100% puro y sin mezclas, presentado en caja de 250 g. Granos seleccionados de La Convención, Cusco, Perú, ideales para moler al momento y disfrutar un café fresco y aromático.",
+      "image": [
+        "https://villachaco.adis.lat/images/cafe-gourmet-en-grano-caja-250g-villa-chaco.png",
+        "https://villachaco.adis.lat/images/cafe-gourmet-en-grano-caja-abierta-250g-villa-chaco.png",
+        "https://villachaco.adis.lat/images/cafe-gourmet-en-grano-beneficios-villa-chaco.png"
+      ],
+      "brand": {
+        "@type": "Brand",
+        "name": "Villa Chaco"
+      },
+      "seller": {
+        "@id": "https://villachaco.adis.lat/#business"
+      }
+    }
+  ]
 }
 </script>
 <style>
@@ -577,6 +602,131 @@
     font-weight: 400;
     color: rgba(62,44,28,0.45);
   }
+  .product-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .product-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 16px;
+    border: 1px solid rgba(62,44,28,0.16);
+    background: var(--blanco);
+    color: var(--tierra);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .product-action-btn:hover {
+    border-color: var(--burdeos);
+    color: var(--burdeos);
+  }
+  .product-action-btn.wa {
+    border-color: #25D366;
+    background: #25D366;
+    color: white;
+  }
+  .product-action-btn.wa:hover {
+    border-color: #1da851;
+    background: #1da851;
+    color: white;
+  }
+
+  .gallery-dialog {
+    width: min(960px, calc(100vw - 32px));
+    max-width: 100%;
+    border: none;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+  }
+  .gallery-dialog::backdrop {
+    background: rgba(26,17,8,0.72);
+    backdrop-filter: blur(4px);
+  }
+  .gallery-shell {
+    background: var(--blanco);
+    border: 1px solid rgba(62,44,28,0.08);
+    box-shadow: 0 32px 80px rgba(26,17,8,0.24);
+    padding: 32px;
+  }
+  .gallery-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .gallery-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ambar);
+    margin-bottom: 8px;
+  }
+  .gallery-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.1;
+    color: var(--tierra);
+  }
+  .gallery-close {
+    flex-shrink: 0;
+  }
+  .gallery-stage {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: center;
+  }
+  .gallery-slides {
+    min-width: 0;
+  }
+  .gallery-slide[hidden] {
+    display: none !important;
+  }
+  .gallery-slide img {
+    width: 100%;
+    max-height: min(68vh, 720px);
+    object-fit: contain;
+    background: var(--crema);
+  }
+  .gallery-slide figcaption {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(62,44,28,0.72);
+  }
+  .gallery-nav {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    border: 1px solid rgba(62,44,28,0.12);
+    background: var(--blanco);
+    color: var(--tierra);
+    font-size: 24px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .gallery-nav:hover {
+    border-color: var(--burdeos);
+    color: var(--burdeos);
+  }
+  .gallery-status {
+    margin-top: 16px;
+    font-size: 13px;
+    color: rgba(62,44,28,0.6);
+    text-align: center;
+  }
 
   /* FEATURED */
   .featured {
@@ -1072,6 +1222,20 @@
     .cta-final { padding: 48px 24px; }
     .esencia-stats { grid-template-columns: 1fr 1fr; }
     .footer-top { grid-template-columns: 1fr; }
+    .product-actions { flex-direction: column; }
+    .gallery-shell { padding: 24px 16px; }
+    .gallery-stage {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .gallery-nav {
+      width: 100%;
+      border-radius: 0;
+    }
+    .gallery-header {
+      flex-direction: column;
+      align-items: stretch;
+    }
   }
 </style>
 </head>
@@ -1174,6 +1338,23 @@
   </div>
 
   <div class="products-grid">
+
+    <div class="product-card" data-category="cafe" id="producto-cafe-grano-caja-250">
+      <div class="product-img">
+        <img src="images/cafe-gourmet-en-grano-caja-250g-villa-chaco.png" alt="Café Gourmet en Grano 100% Puro 250 g — Caja Villa Chaco" width="682" height="1024" loading="lazy" decoding="async">
+        <div class="product-badge">Nuevo</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Café</div>
+        <div class="product-name">Café Gourmet en Grano<br>100% Puro 250 g — Caja</div>
+        <div class="product-detail">Caja · La Convención, Cusco, Perú</div>
+        <div class="product-price">Consultar <span>precio</span></div>
+        <div class="product-actions">
+          <button type="button" class="product-action-btn" data-gallery-open="cafe-grano-gallery" aria-haspopup="dialog" aria-controls="cafe-grano-gallery">Ver galería</button>
+          <a href="https://wa.me/51910174533?text=Hola%2C%20quiero%20consultar%20por%20el%20Caf%C3%A9%20Gourmet%20en%20Grano%20100%25%20Puro%20250%20g%20%E2%80%94%20Caja." class="product-action-btn wa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </div>
+    </div>
 
     <div class="product-card" data-category="chocolate" id="producto-chocolate-fresa">
       <div class="product-img">
@@ -1333,6 +1514,37 @@
 
   </div>
 </section>
+
+<dialog id="cafe-grano-gallery" class="gallery-dialog" aria-labelledby="cafe-grano-gallery-title">
+  <div class="gallery-shell">
+    <div class="gallery-header">
+      <div>
+        <p class="gallery-eyebrow">Café Gourmet en Grano</p>
+        <h3 class="gallery-title" id="cafe-grano-gallery-title">Café Gourmet en Grano 100% Puro 250 g — Caja</h3>
+      </div>
+      <button type="button" class="product-action-btn gallery-close" data-gallery-close="cafe-grano-gallery" aria-label="Cerrar galería">Cerrar</button>
+    </div>
+    <div class="gallery-stage">
+      <button type="button" class="gallery-nav" data-gallery-prev aria-label="Imagen anterior">‹</button>
+      <div class="gallery-slides" aria-live="polite">
+        <figure class="gallery-slide" data-gallery-slide>
+          <img src="images/cafe-gourmet-en-grano-caja-250g-villa-chaco.png" alt="Café Gourmet en Grano 100% Puro 250 g — Caja Villa Chaco" width="682" height="1024" decoding="async">
+          <figcaption>Vista principal de la caja de 250 g con café gourmet en grano 100% puro Villa Chaco.</figcaption>
+        </figure>
+        <figure class="gallery-slide" data-gallery-slide hidden>
+          <img src="images/cafe-gourmet-en-grano-caja-abierta-250g-villa-chaco.png" alt="Café Gourmet en Grano 100% Puro 250 g — Caja abierta Villa Chaco" width="682" height="1024" decoding="async">
+          <figcaption>Detalle de la presentación abierta para apreciar el empaque y el producto en su formato de caja.</figcaption>
+        </figure>
+        <figure class="gallery-slide" data-gallery-slide hidden>
+          <img src="images/cafe-gourmet-en-grano-beneficios-villa-chaco.png" alt="Beneficios del Café Gourmet en Grano 100% Puro 250 g — Villa Chaco" width="682" height="1024" decoding="async">
+          <figcaption>Composición informativa con beneficios y atributos clave del café gourmet en grano Villa Chaco.</figcaption>
+        </figure>
+      </div>
+      <button type="button" class="gallery-nav" data-gallery-next aria-label="Imagen siguiente">›</button>
+    </div>
+    <p class="gallery-status"><span data-gallery-position>1 / 3</span> · Usa los controles para recorrer las tres imágenes.</p>
+  </div>
+</dialog>
 
 <section class="featured">
   <div class="featured-visual">
@@ -1555,6 +1767,87 @@
     el.style.transform = 'translateY(20px)';
     el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
     observer.observe(el);
+  });
+
+  // Accessible product gallery
+  const galleryState = new WeakMap();
+
+  const setGallerySlide = (dialog, nextIndex) => {
+    const slides = Array.from(dialog.querySelectorAll('[data-gallery-slide]'));
+    if (!slides.length) return;
+
+    const total = slides.length;
+    const safeIndex = ((nextIndex % total) + total) % total;
+
+    slides.forEach((slide, index) => {
+      slide.hidden = index !== safeIndex;
+    });
+
+    dialog.dataset.currentIndex = String(safeIndex);
+
+    const position = dialog.querySelector('[data-gallery-position]');
+    if (position) {
+      position.textContent = `${safeIndex + 1} / ${total}`;
+    }
+  };
+
+  const moveGallery = (dialog, delta) => {
+    const current = Number(dialog.dataset.currentIndex || '0');
+    setGallerySlide(dialog, current + delta);
+  };
+
+  document.querySelectorAll('[data-gallery-open]').forEach(opener => {
+    opener.addEventListener('click', () => {
+      const dialog = document.getElementById(opener.dataset.galleryOpen);
+      if (!(dialog instanceof HTMLDialogElement)) return;
+
+      galleryState.set(dialog, opener);
+      setGallerySlide(dialog, 0);
+      dialog.showModal();
+      dialog.querySelector('[data-gallery-close]')?.focus();
+    });
+  });
+
+  document.querySelectorAll('.gallery-dialog').forEach(dialog => {
+    setGallerySlide(dialog, 0);
+
+    dialog.querySelector('[data-gallery-close]')?.addEventListener('click', () => {
+      dialog.close();
+    });
+
+    dialog.querySelector('[data-gallery-prev]')?.addEventListener('click', () => {
+      moveGallery(dialog, -1);
+    });
+
+    dialog.querySelector('[data-gallery-next]')?.addEventListener('click', () => {
+      moveGallery(dialog, 1);
+    });
+
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+
+    dialog.addEventListener('cancel', event => {
+      event.preventDefault();
+      dialog.close();
+    });
+
+    dialog.addEventListener('close', () => {
+      galleryState.get(dialog)?.focus();
+    });
+
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        moveGallery(dialog, -1);
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        moveGallery(dialog, 1);
+      }
+    });
   });
 </script>
 </body>
